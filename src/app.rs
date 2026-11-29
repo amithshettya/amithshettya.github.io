@@ -83,7 +83,6 @@ fn HomePage() -> impl IntoView {
 
     view! {
         <section class="mb-16">
-            <p class="eyebrow-hand mb-1">"hello world"</p>
             <h1 class="hero-heading text-ink dark:text-dark-ink">
                 {"Hello, I'm"}{" "}
                 <span class="text-accent dark:text-dark-accent">"Amith"</span>
