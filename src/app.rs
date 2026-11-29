@@ -89,12 +89,10 @@ fn HomePage() -> impl IntoView {
                 {"Hello, I'm"}{" "}
                 <span class="text-accent dark:text-dark-accent">"Amith"</span>
             </h1>
-            <p class="lede-text mt-6 text-ink dark:text-dark-ink">
-                "I'm a software engineer trying to build a better internet. At Cloudflare I work on two products."
-            </p>
-            <p class="lede-text mt-4 text-ink dark:text-dark-ink">
-                "Magic WAN connects private networks, and Magic Transit blocks DDoS attacks."
-            </p>
+            <div class="prose dark:text-dark-ink mt-8">
+                <p>"I'm a software engineer trying to build a better internet."</p>
+                <p>"I currently work at Cloudflare, where I build two products: Magic WAN, which connects private networks, and Magic Transit, which blocks DDoS attacks from the internet."</p>
+            </div>
             <div class="flex flex-wrap items-center gap-3 mt-8">
                 <a href="/assets/resume.pdf" download="resume.pdf" class="star-cta">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -150,7 +148,7 @@ fn AboutPage() -> impl IntoView {
                 "I'm a software engineer, and I spend most of my time trying to understand systems. Some are small, like the logic inside a processor. Some are as large as the public internet, where no single person can understand how the whole system behaves."
             </p>
             <p class="mb-4">
-                "The range is what interests me. At one end, behavior is completely predictable: a gate does exactly what the truth table says. At the other, you have large systems full of dependencies, where emergent behavior comes from the pieces working together."
+                "The range is what interests me. At one end, a gate does exactly what its rules say, every time. At the other, you have large systems full of dependencies, where behavior emerges from the pieces working together."
             </p>
             <p class="mb-4">
                 "I like taking systems like that and breaking them into pieces I can reason about, without losing the behavior of the whole. I'd like to build a simple mental model that helps me predict how these complex systems behave."

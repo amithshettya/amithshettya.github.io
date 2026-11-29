@@ -1813,12 +1813,12 @@ main#main-content {
     padding: 2.5rem 2rem 4rem;
 }
 .lede-text {
-    max-width: 33em;
+    max-width: 60rem;
     font-size: 18.5px;
     line-height: 1.65;
 }
 .prose {
-    max-width: 44rem;
+    max-width: 60rem;
     font-size: 17.5px;
     line-height: 1.8;
 }
@@ -1878,9 +1878,11 @@ nav[aria-label="Main navigation"].space-y-1 > * + * {
 }
 
 /* Type hierarchy */
+.hero-heading,
 .page-heading {
-    font-size: clamp(44px, 6.5vw, 64px);
+    font-size: clamp(44px, 6.5vw, 72px);
     letter-spacing: -0.01em;
+    margin: 8px 0 0;
 }
 .section-heading {
     font-size: clamp(30px, 4.5vw, 42px);
@@ -1929,10 +1931,10 @@ main p.text-ink-soft.italic {
 
 /* Interaction states */
 .sidebar-link-active {
-    box-shadow: inset 3px 0 0 var(--color-accent);
+    background-color: rgba(27, 63, 160, 0.08);
 }
 .dark .sidebar-link-active {
-    box-shadow: inset 3px 0 0 var(--color-dark-accent);
+    background-color: rgba(138, 180, 248, 0.14);
 }
 a:focus-visible,
 button:focus-visible {
