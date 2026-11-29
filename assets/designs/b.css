@@ -1,8 +1,0 @@
-/* B — Spacing scale
-   Paddings and gaps snapped to 4/8px steps. */
-main#main-content { padding: 2.5rem 2rem 4rem; }
-section.mb-16 { margin-bottom: 3.5rem; }
-.space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
-.space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
-.card, .card-featured { padding: 1.75rem; }
-.prose p { margin-bottom: 1.25rem; }

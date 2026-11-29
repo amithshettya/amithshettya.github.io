@@ -1,14 +1,11 @@
 {
-  "name": "visual-parity",
+  "name": "design-tools",
   "private": true,
   "type": "module",
   "scripts": {
-    "capture": "node capture.mjs",
-    "compare": "node compare.mjs"
+    "shoot": "node shoot-design.mjs"
   },
   "devDependencies": {
-    "pixelmatch": "^6.0.0",
-    "playwright": "^1.65.1",
-    "pngjs": "^7.0.0"
+    "playwright": "^1.65.1"
   }
 }

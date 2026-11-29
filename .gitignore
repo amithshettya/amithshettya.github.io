@@ -15,3 +15,9 @@ visual/report.json
 
 # rust build output
 target/
+
+# generated design artifacts
+assets/designs/*.css
+!assets/designs/accepted.css
+design/shots/
+*.tsbuildinfo
