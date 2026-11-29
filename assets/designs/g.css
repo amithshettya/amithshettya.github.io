@@ -1,0 +1,10 @@
+/* G — Mobile spacing
+   Smaller gutters, calmer headings, a wider drawer on small screens. */
+@media (max-width: 767px) {
+  main#main-content { padding: 3.5rem 1.25rem 3rem; }
+  .hero-heading { font-size: clamp(40px, 12vw, 64px); }
+  .page-heading { font-size: clamp(40px, 11vw, 56px); }
+  .lede-text { font-size: 17.5px; }
+  .sidebar-nav { width: 82vw; max-width: 20rem; }
+  section.mb-16 { margin-bottom: 2.5rem; }
+}

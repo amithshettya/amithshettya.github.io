@@ -1,0 +1,4 @@
+/* K — Wider reading column
+   Give desktop prose more room without letting it run the full page width. */
+.prose { max-width: 52rem; }
+@media (min-width: 1280px) { .prose { font-size: 18px; } }

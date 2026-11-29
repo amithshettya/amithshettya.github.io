@@ -1,0 +1,9 @@
+/* A — Grid alignment + reading measure
+   Content starts at 256px sidebar + 32px padding = 288px.
+   288 / 28.8 = 10 cells, and 18px * 1.6 = 28.8px line height,
+   so the grid, the text column, and the line rhythm share an origin. */
+body { --cell: 28.8px; }
+main#main-content { max-width: 70rem; }
+.lede-text { max-width: 34em; }
+.prose { max-width: 68ch; }
+.prose p, .prose li { max-width: 66ch; }
