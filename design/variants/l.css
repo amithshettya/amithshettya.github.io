@@ -1,0 +1,5 @@
+/* L — Home composition
+   Wider lede, more air between the title, the intro and the CTAs. */
+.lede-text { max-width: 42em; font-size: 19px; }
+.hero-heading { margin-top: 1.5rem; }
+.lede-text.mt-6 { margin-top: 1.75rem; }

@@ -1,0 +1,5 @@
+/* J — Buttons + chrome
+   Matching CTA heights, a calmer selection color, a better-placed theme toggle. */
+.star-cta { min-height: 2.5rem; padding: 0.55rem 1rem; }
+.dark-mode-toggle { top: 1.25rem; right: 1.25rem; }
+::selection { background: rgba(27, 63, 160, 0.18); }

@@ -1,0 +1,11 @@
+/* F — Blog empty state + pills
+   Give the empty list a real shape and tighten the category filter row. */
+.category-filters { gap: 0.5rem; margin-top: 2rem; margin-bottom: 2.5rem; }
+.pill { padding: 0.5rem 1rem; font-size: 14px; }
+main p.text-ink-soft.italic {
+  padding: 2.5rem 1.5rem;
+  border: 1px dashed var(--color-grid-strong);
+  border-radius: 8px;
+  text-align: center;
+}
+.dark main p.text-ink-soft.italic { border-color: var(--color-dark-grid-strong); }

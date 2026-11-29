@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Design review — round 1</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #121212; color: #eaeaea; font: 15px/1.5 ui-sans-serif, system-ui, sans-serif; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 40px 24px 80px; }
+  h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -0.02em; }
+  p.sub { color: #a0a0a0; margin: 0 0 28px; max-width: 70ch; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 14px 12px; border-top: 1px solid #2a2a2a; vertical-align: top; }
+  th { color: #8f8f8f; font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  tr:last-child td { border-bottom: 1px solid #2a2a2a; }
+  .v { font: 600 18px ui-monospace, monospace; color: #8ab4f8; }
+  .desc { color: #cfcfcf; max-width: 34ch; }
+  .shots { display: flex; gap: 8px; }
+  .shots img { width: 132px; border: 1px solid #2e2e2e; border-radius: 6px; display: block; background: #1a1a1a; }
+  .shots figure { margin: 0; }
+  .shots figcaption { font-size: 11px; color: #8f8f8f; margin-top: 4px; }
+  .links { display: flex; flex-wrap: wrap; gap: 6px; max-width: 220px; }
+  .links a { color: #cfcfcf; text-decoration: none; border: 1px solid #333; border-radius: 4px; padding: 3px 7px; font-size: 12px; }
+  .links a:hover { border-color: #8ab4f8; color: #8ab4f8; }
+  .verdict { display: flex; gap: 6px; align-items: center; }
+  button { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 5px; border: 1px solid #3a3a3a; background: #1b1b1b; color: #eaeaea; cursor: pointer; }
+  button.yes:hover { border-color: #7dd3a7; color: #7dd3a7; }
+  button.no:hover { border-color: #fb7185; color: #fb7185; }
+  button.yes.on { border-color: #7dd3a7; color: #7dd3a7; background: #14251d; }
+  button.no.on { border-color: #fb7185; color: #fb7185; background: #2a161a; }
+  .state { font-size: 12px; color: #8f8f8f; min-width: 64px; }
+  .note { margin-top: 36px; color: #8f8f8f; font-size: 13px; }
+  code { color: #cfcfcf; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Design review — round 1</h1>
+  <p class="sub">Each variant is the same site with one small set of design changes. Open the links, scroll, toggle dark mode, then mark yes or no. Accepted variants get combined into the next base. Nothing changes on the main site until you approve it.</p>
+  <table>
+    <thead>
+      <tr><th>Variant</th><th>What changed</th><th>Home (light / dark)</th><th>Preview</th><th>Verdict</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="note">Preview ports: A 4181 · B 4182 · C 4183 · D 4184 · E 4185 · base 4174. Decisions save to <code>design/decisions.json</code>.</p>
+</div>
+<script>
+const variants = [
+  { id: "a", name: "A — Grid + measure", desc: "Grid origin aligned to the text column; line rhythm, content width and prose measure unified." },
+  { id: "b", name: "B — Spacing scale", desc: "Page padding, section gaps, card padding and paragraph spacing snapped to a 4/8px scale." },
+  { id: "c", name: "C — Sidebar rhythm", desc: "One row height for nav items, consistent gutters, no doubled spacing in the category list." },
+  { id: "d", name: "D — Type hierarchy", desc: "Calmer display and section headings, longer prose line length, tighter eyebrow scale." },
+  { id: "e", name: "E — Dark contrast", desc: "Muted text, cards and dividers lifted in dark mode for legibility." },
+];
+const routes = [["Home", "/"], ["About", "/about"], ["Blog", "/blog"], ["Category", "/blog/databases"]];
+const ports = { a: 4181, b: 4182, c: 4183, d: 4184, e: 4185 };
+const state = {};
+
+async function load() {
+  try { Object.assign(state, await (await fetch("/decisions")).json()); } catch {}
+  render();
+}
+
+function render() {
+  document.getElementById("rows").innerHTML = variants.map(v => {
+    const p = ports[v.id];
+    const links = routes.map(([label, path]) =>
+      `<a href="http://127.0.0.1:${p}${path}" target="_blank" rel="noreferrer">${label}</a>`).join("");
+    const s = state[v.id];
+    return `<tr>
+      <td class="v">${v.id.toUpperCase()}</td>
+      <td><div class="desc"><strong>${v.name.slice(3)}</strong><br>${v.desc}</div></td>
+      <td><div class="shots">
+        <figure><img src="shots/${v.id}-light.png" alt=""><figcaption>light</figcaption></figure>
+        <figure><img src="shots/${v.id}-dark.png" alt=""><figcaption>dark</figcaption></figure>
+      </div></td>
+      <td><div class="links">${links}</div></td>
+      <td><div class="verdict">
+        <button class="yes ${s === "yes" ? "on" : ""}" data-v="${v.id}" data-verdict="yes">Yes</button>
+        <button class="no ${s === "no" ? "on" : ""}" data-v="${v.id}" data-verdict="no">No</button>
+        <span class="state">${s ? s : ""}</span>
+      </div></td>
+    </tr>`;
+  }).join("");
+
+  document.querySelectorAll("button[data-v]").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const { v, verdict } = btn.dataset;
+      await fetch("/decision", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ variant: v, verdict }),
+      });
+      state[v] = verdict;
+      render();
+    });
+  });
+}
+
+load();
+</script>
+</body>
+</html>

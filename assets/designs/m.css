@@ -1,0 +1,5 @@
+/* M — Blog composition
+   Align the blog heading, filters and empty state to one column. */
+.eyebrow-hand { margin-bottom: 0.5rem; }
+main p.text-ink-soft.italic { max-width: 44rem; margin-left: 0; margin-right: auto; }
+.category-filters { max-width: 52rem; }
