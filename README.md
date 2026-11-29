@@ -68,5 +68,16 @@ toolchain and the prebuilt build tools itself.
 1. Make sure the domain is an active Cloudflare zone (nameservers at your
    registrar point to Cloudflare).
 2. Worker → **Settings → Domains & Routes → Add → Custom Domain**.
-3. Add `yourdomain.com` (and `www.yourdomain.com` if wanted). Cloudflare creates
-   the DNS record and certificate automatically.
+3. The canonical domain is set in `wrangler.toml`:
+
+   ```toml
+   [[routes]]
+   pattern = "amithshetty.dev"
+   custom_domain = true
+   ```
+
+   `wrangler deploy` creates the DNS record and certificate. The domain must be
+   an active Cloudflare zone first.
+
+4. To also serve `www.amithshetty.dev`, add a second `[[routes]]` block and a
+   redirect rule for the canonical hostname.
