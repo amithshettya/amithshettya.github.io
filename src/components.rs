@@ -352,7 +352,6 @@ pub fn BlogListing(category: String, category_name: String) -> impl IntoView {
 
     view! {
         <>
-            <p class="eyebrow-hand mb-1">"blog"</p>
             <h1 class="page-heading text-ink dark:text-dark-ink">{category_name}</h1>
             <CategoryPills current_category=category/>
             <div class="space-y-6">

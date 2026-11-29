@@ -387,25 +387,6 @@
             padding: 0 22px;
         }
     }
-    .eyebrow-hand {
-        font-family: var(--font-hand);
-        letter-spacing: .01em;
-        text-transform: none;
-        color: var(--color-red);
-        margin: 0 0 6px;
-        font-size: 20px;
-        font-weight: 600;
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-    }
-    .eyebrow-hand::before {
-        content: "";
-        width: 18px;
-        height: 1px;
-        background: currentColor;
-        opacity: .5;
-    }
     /* Sidebar navigation */
     .sidebar-link {
         font-family: var(--font-grotesk);
@@ -1446,7 +1427,7 @@
     main {
         padding-top: 64px;
     }
-    main .eyebrow-hand,main .eyebrow-hand-sm,main .hero-heading,main .page-heading {
+    main .eyebrow-hand-sm,main .hero-heading,main .page-heading {
         text-align: center;
     }
 }
@@ -1905,10 +1886,6 @@ nav[aria-label="Main navigation"].space-y-1 > * + * {
     font-size: clamp(30px, 4.5vw, 42px);
     letter-spacing: -0.005em;
 }
-.eyebrow-hand {
-    font-size: 20px;
-}
-
 /* Dark mode contrast */
 .dark .text-ink-soft {
     color: #b8b8b8;
@@ -1996,28 +1973,9 @@ button:focus-visible {
 
 /* ==========================================================================
    Motion and selection
-   Entrance for the small red label, smooth interactive states, and a
-   selection color that belongs to the palette.
+   Smooth interactive states and a selection color that belongs to the
+   palette.
    ========================================================================== */
-
-@keyframes eyebrow-in {
-    from {
-        opacity: 0;
-        transform: translateY(3px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.eyebrow-hand {
-    animation: eyebrow-in 0.45s ease-out both;
-}
-
-.dark .eyebrow-hand {
-    color: var(--color-dark-red);
-}
 
 /* Smooth state changes on links, buttons and pills. Component rules with
    their own transitions still take precedence. */
@@ -2048,9 +2006,6 @@ html {
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
-    }
-    .eyebrow-hand {
-        animation: none;
     }
     :where(a, button) {
         transition: none;

@@ -143,7 +143,6 @@ fn AboutPage() -> impl IntoView {
         .collect::<Vec<_>>();
 
     view! {
-        <p class="eyebrow-hand mb-1">"about"</p>
         <h1 class="page-heading text-ink dark:text-dark-ink">"About Me"</h1>
 
         <div class="prose dark:text-dark-ink mt-8">
