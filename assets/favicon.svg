@@ -1,16 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <defs>
-    <style>
-      .bg { fill: #0e1a30; }
-      .prompt { fill: #ffffff; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 22px; font-weight: bold; }
-      .cursor { fill: #D6435B; }
-      @media (prefers-color-scheme: dark) {
-        .prompt { fill: #f1f5f9; }
-        .cursor { fill: #fb7185; }
-      }
-    </style>
-  </defs>
+  <style>
+    /* Light theme: accent ground, paper mark, red cursor */
+    .bg { fill: #1B3FA0; }
+    .mark { fill: #FFFFFF; }
+    .cursor { fill: #D6435B; }
+
+    /* Dark theme: light accent ground, dark mark, soft red cursor */
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #8AB4F8; }
+      .mark { fill: #121212; }
+      .cursor { fill: #FB7185; }
+    }
+  </style>
   <rect class="bg" x="0" y="0" width="32" height="32" rx="6"/>
-  <text class="prompt" x="4" y="25">$</text>
+  <text class="mark" x="4" y="25" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="22" font-weight="bold">$</text>
   <rect class="cursor" x="19" y="7" width="7" height="19" rx="1.5"/>
 </svg>

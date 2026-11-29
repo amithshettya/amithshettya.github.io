@@ -46,7 +46,6 @@ pub fn shell(options: LeptosOptions) -> impl IntoView {
                 <AutoReload options=options.clone()/>
                 <HydrationScripts options=options.clone()/>
                 <MetaTags/>
-                <link rel="stylesheet" href="/accepted.css"/>
             </head>
             <body>
                 <App/>

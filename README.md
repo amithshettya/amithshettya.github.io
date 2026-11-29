@@ -5,7 +5,7 @@ Personal site, written in Rust.
 - **UI:** Leptos 0.8, SSR + WASM hydration
 - **Server:** `leptos_axum` (local SSR server)
 - **Content:** `src/data/posts.json`, categories in `src/data.rs`
-- **Styles:** `assets/app.css` plus `assets/accepted.css`
+- **Styles:** `assets/app.css`
 
 ## Run
 
