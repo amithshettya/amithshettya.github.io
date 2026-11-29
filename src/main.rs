@@ -1,4 +1,4 @@
-#[cfg(feature = "ssr")]
+#[cfg(feature = "native")]
 #[tokio::main]
 async fn main() {
     use axum::Router;
@@ -28,5 +28,5 @@ async fn main() {
         .expect("server");
 }
 
-#[cfg(not(feature = "ssr"))]
+#[cfg(not(feature = "native"))]
 fn main() {}

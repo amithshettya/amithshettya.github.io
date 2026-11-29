@@ -1,0 +1,6 @@
+name = "personal-website"
+main = "build/index.js"
+compatibility_date = "2026-11-29"
+
+[assets]
+directory = "./target/site"

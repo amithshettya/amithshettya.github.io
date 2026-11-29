@@ -12,6 +12,8 @@ leptos_router = { version = "0.8" }
 leptos_meta = { version = "0.8" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+getrandom = { version = "0.4", features = ["wasm_js"] }
+getrandom03 = { package = "getrandom", version = "0.3", features = ["wasm_js"] }
 
 console_error_panic_hook = { version = "0.1", optional = true }
 wasm-bindgen = { version = "0.2", optional = true }
@@ -24,9 +26,12 @@ web-sys = { version = "0.3", optional = true, features = [
   "Storage",
 ] }
 
-leptos_axum = { version = "0.8", optional = true }
-axum = { version = "0.8", optional = true }
+leptos_axum = { version = "0.8", optional = true, default-features = false }
+axum = { version = "0.8", default-features = false, optional = true }
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "net"], optional = true }
+
+worker = { version = "0.7.5", features = ["http"], optional = true }
+tower-service = { version = "0.3", optional = true }
 
 [features]
 default = ["ssr"]
@@ -36,14 +41,16 @@ ssr = [
   "leptos_router/ssr",
   "dep:leptos_axum",
   "dep:axum",
-  "dep:tokio",
+  "axum/http1",
 ]
+native = ["ssr", "dep:tokio", "axum/tokio", "leptos_axum/default"]
 hydrate = [
   "leptos/hydrate",
   "dep:console_error_panic_hook",
   "dep:wasm-bindgen",
   "dep:web-sys",
 ]
+worker = ["ssr", "dep:worker", "dep:tower-service", "leptos_axum/wasm"]
 
 [profile.release]
 opt-level = "s"
@@ -60,5 +67,5 @@ reload-port = 4175
 browserquery = "defaults"
 lib-features = ["hydrate"]
 lib-default-features = false
-bin-features = ["ssr"]
+bin-features = ["native"]
 bin-default-features = false
