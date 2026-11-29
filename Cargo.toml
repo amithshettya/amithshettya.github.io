@@ -27,8 +27,6 @@ web-sys = { version = "0.3", optional = true, features = [
 leptos_axum = { version = "0.8", optional = true }
 axum = { version = "0.8", optional = true }
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "net"], optional = true }
-tower-http = { version = "0.6", features = ["fs"], optional = true }
-tower = { version = "0.5", optional = true }
 
 [features]
 default = ["ssr"]
@@ -39,8 +37,6 @@ ssr = [
   "dep:leptos_axum",
   "dep:axum",
   "dep:tokio",
-  "dep:tower-http",
-  "dep:tower",
 ]
 hydrate = [
   "leptos/hydrate",

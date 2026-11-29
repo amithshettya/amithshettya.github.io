@@ -1,7 +1,0 @@
-/* E — Dark contrast
-   Muted text and cards lifted so nothing sits at the edge of legibility. */
-.dark .text-ink-soft { color: #b8b8b8; }
-.dark .sidebar-link, .dark .category-name, .dark .sidebar-subpost { color: #b5b5b5; }
-.dark .card, .dark .card-featured { background-color: #1b1b1b; border-color: #3a3a3a; }
-.dark .text-grid-strong { color: #6b6b6b; }
-.dark .reading-time { color: #a8a8a8; }

@@ -1,5 +1,0 @@
-/* N — Sidebar width
-   Reclaim 24px for content with a slightly tighter sidebar. */
-.sidebar-nav { width: 14.5rem; padding: 1.5rem 1.25rem; }
-.sidebar-link { font-size: 14px; padding: 0.45rem 0.65rem; }
-.category-name { font-size: 13.5px; }

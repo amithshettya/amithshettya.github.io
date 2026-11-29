@@ -1,17 +1,3 @@
-node_modules/
-.wrangler/
 .DS_Store
-dist/
-src/generated/
-
-# visual parity artifacts (regenerate from tag baseline-v1)visual/node_modules/
-visual/.cache/
-visual/baseline/
-visual/candidate/
-visual/diff/
-visual/selftest/
-visual/REPORT.md
-visual/report.json
-
-# rust build output
 target/
+.wrangler/

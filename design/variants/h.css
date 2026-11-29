@@ -1,7 +1,0 @@
-/* H — Active nav + focus
-   A visible active marker in the sidebar and one focus ring everywhere. */
-.sidebar-link-active { box-shadow: inset 3px 0 0 var(--color-accent); }
-.dark .sidebar-link-active { box-shadow: inset 3px 0 0 var(--color-dark-accent); }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
-.dark a:focus-visible, .dark button:focus-visible { outline-color: var(--color-dark-accent); }
-.card:hover, .card-featured:hover { transform: translateY(-2px); }

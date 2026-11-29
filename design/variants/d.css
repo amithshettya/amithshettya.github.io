@@ -1,8 +1,0 @@
-/* D — Type hierarchy
-   Slightly smaller display headings, calmer section headings, longer prose measure. */
-.page-heading { font-size: clamp(44px, 6.5vw, 64px); letter-spacing: -0.01em; }
-.section-heading { font-size: clamp(30px, 4.5vw, 42px); letter-spacing: -0.005em; }
-.lede-text { font-size: 18.5px; line-height: 1.65; max-width: 33em; }
-.prose { line-height: 1.78; max-width: 68ch; }
-.prose p, .prose li { max-width: 64ch; }
-.eyebrow-hand { font-size: 20px; }

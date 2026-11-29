@@ -1,5 +1,7 @@
 use leptos::prelude::*;
-use leptos_meta::{provide_meta_context, Meta, MetaTags, Stylesheet, Title};
+use leptos_meta::{provide_meta_context, Meta, Stylesheet, Title};
+#[cfg(feature = "ssr")]
+use leptos_meta::MetaTags;
 use leptos_router::components::{Route, Router, Routes, A};
 use leptos_router::hooks::{use_params_map, use_query_map};
 use leptos_router::path;
@@ -34,9 +36,6 @@ pub fn App() -> impl IntoView {
 
 #[cfg(feature = "ssr")]
 pub fn shell(options: LeptosOptions) -> impl IntoView {
-    let design = std::env::var("DESIGN_VARIANT")
-        .ok()
-        .filter(|v| !v.is_empty());
     view! {
         <!DOCTYPE html>
         <html lang="en">
@@ -47,10 +46,7 @@ pub fn shell(options: LeptosOptions) -> impl IntoView {
                 <AutoReload options=options.clone()/>
                 <HydrationScripts options=options.clone()/>
                 <MetaTags/>
-                <link rel="stylesheet" href="/designs/accepted.css"/>
-                {design.map(|v| view! {
-                    <link rel="stylesheet" href=format!("/designs/{v}.css")/>
-                })}
+                <link rel="stylesheet" href="/accepted.css"/>
             </head>
             <body>
                 <App/>
