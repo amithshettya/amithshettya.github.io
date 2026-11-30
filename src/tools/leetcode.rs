@@ -98,13 +98,13 @@ pub fn LeetCodePage() -> impl IntoView {
 fn LeetCodeTracker() -> impl IntoView {
     let catalog = RwSignal::new(None::<Vec<Problem>>);
     let progress = RwSignal::new(HashMap::<u32, ProblemProgress>::new());
-    let target = RwSignal::new(1500u32);
+    let target = RwSignal::new(2000u32);
     let filter = RwSignal::new(Filter::All);
     let search = RwSignal::new(String::new());
     let loaded = RwSignal::new(false);
     let load_error = RwSignal::new(None::<String>);
     let action_error = RwSignal::new(None::<String>);
-    let visible_limit = RwSignal::new(50usize);
+    let visible_limit = RwSignal::new(25usize);
     let graph_range = RwSignal::new(GraphRange::Week);
 
     #[cfg(feature = "hydrate")]
@@ -150,8 +150,7 @@ fn LeetCodeTracker() -> impl IntoView {
         let mut band: Vec<Problem> = items
             .into_iter()
             .filter(|problem| {
-                problem.rating >= target - RATING_WINDOW
-                    && problem.rating < target + RATING_WINDOW
+                problem.rating >= target && problem.rating < target + RATING_WINDOW
             })
             .collect();
 
@@ -215,12 +214,21 @@ fn LeetCodeTracker() -> impl IntoView {
             .collect::<Vec<_>>()
     });
 
-    let on_target_change = move |event| {
+    let on_target_input = move |event| {
         let value = event_target_value(&event)
             .parse::<u32>()
-            .unwrap_or(1500);
+            .unwrap_or(2000);
         target.set(value);
-        visible_limit.set(50);
+        visible_limit.set(25);
+        action_error.set(None);
+    };
+
+    let on_target_commit = move |event| {
+        let value = event_target_value(&event)
+            .parse::<u32>()
+            .unwrap_or(2000);
+        target.set(value);
+        visible_limit.set(25);
         action_error.set(None);
 
         #[cfg(feature = "hydrate")]
@@ -242,6 +250,36 @@ fn LeetCodeTracker() -> impl IntoView {
             });
         }
     };
+
+    #[cfg(feature = "hydrate")]
+    {
+        let listener = window_event_listener(leptos::ev::scroll, move |_| {
+            let Some(window) = web_sys::window() else {
+                return;
+            };
+            let scroll_y = window.scroll_y().unwrap_or(0.0);
+            let viewport = window
+                .inner_height()
+                .ok()
+                .and_then(|height| height.as_f64())
+                .unwrap_or(0.0);
+            let page_height = window
+                .document()
+                .and_then(|document| document.document_element())
+                .map(|element| element.scroll_height() as f64)
+                .unwrap_or(0.0);
+
+            if page_height > 0.0 && scroll_y + viewport >= page_height - 320.0 {
+                let total = filtered.get_untracked().len();
+                let current = visible_limit.get_untracked();
+                if current < total {
+                    visible_limit.set((current + 25).min(total));
+                }
+            }
+        });
+
+        on_cleanup(move || listener.remove());
+    }
 
     view! {
         <section class="tool-page">
@@ -369,7 +407,7 @@ fn LeetCodeTracker() -> impl IntoView {
                                         class=if active { "pill pill-active" } else { "pill" }
                                         on:click=move |_| {
                                             filter.set(value);
-                                            visible_limit.set(50);
+                                            visible_limit.set(25);
                                         }
                                     >
                                         {value.label()} " " <span class="pill-count">"(" {count} ")"</span>
@@ -381,23 +419,30 @@ fn LeetCodeTracker() -> impl IntoView {
                 </div>
 
                 <div class="tool-toolbar-right">
-                    <label class="tool-rating-select">
-                        <span>"ELO target"</span>
-                        <select
+                    <label class="tool-rating-slider">
+                        <span class="tool-rating-slider-head">
+                            <span>"ELO target"</span>
+                            <span class="tool-rating-slider-value">
+                                {move || format!(
+                                    "{}–{}",
+                                    target.get(),
+                                    target.get() + RATING_STEP
+                                )}
+                            </span>
+                        </span>
+                        <input
+                            type="range"
+                            min=RATING_MIN.to_string()
+                            max=RATING_MAX.to_string()
+                            step=RATING_STEP.to_string()
                             prop:value=move || target.get().to_string()
-                            on:change=on_target_change
-                        >
-                            {(RATING_MIN..=RATING_MAX)
-                                .step_by(RATING_STEP as usize)
-                                .map(|rating| {
-                                    view! {
-                                        <option value=rating.to_string() selected=move || target.get() == rating>
-                                            {rating}
-                                        </option>
-                                    }
-                                })
-                                .collect_view()}
-                        </select>
+                            on:input=on_target_input
+                            on:change=on_target_commit
+                        />
+                        <span class="tool-rating-slider-range">
+                            <span>{RATING_MIN.to_string()}</span>
+                            <span>{RATING_MAX.to_string()}</span>
+                        </span>
                     </label>
                     <input
                         class="tool-search"
@@ -406,7 +451,7 @@ fn LeetCodeTracker() -> impl IntoView {
                         prop:value=move || search.get()
                         on:input=move |event| {
                             search.set(event_target_value(&event));
-                            visible_limit.set(50);
+                            visible_limit.set(25);
                         }
                     />
                 </div>
@@ -425,8 +470,8 @@ fn LeetCodeTracker() -> impl IntoView {
                             "{} of {} problems · rated {}–{}",
                             shown,
                             total,
-                            target.get() as i64 - RATING_WINDOW as i64,
-                            target.get() as i64 + RATING_WINDOW as i64
+                            target.get() as i64,
+                            target.get() as i64 + RATING_STEP as i64
                         )
                     }}
                 </span>
@@ -489,7 +534,7 @@ fn LeetCodeTracker() -> impl IntoView {
                             <button
                                 type="button"
                                 class="tool-btn tool-btn-secondary"
-                                on:click=move |_| visible_limit.update(|limit| *limit += 50)
+                                on:click=move |_| visible_limit.update(|limit| *limit += 25)
                             >
                                 "Show more"
                             </button>

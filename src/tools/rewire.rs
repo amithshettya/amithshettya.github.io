@@ -5,7 +5,7 @@ use leptos::prelude::*;
 use leptos::task::spawn_local;
 use serde::{Deserialize, Serialize};
 
-use super::auth::{SignOutLink, ToolAuthGate, ToolUserChip, ToolsAuthProvider};
+use super::auth::{AuthState, SignOutLink, ToolAuthGate, ToolUserChip, ToolsAuthProvider};
 use super::model::RewireState;
 #[cfg(feature = "hydrate")]
 use super::model::RewardChange;
@@ -17,8 +17,8 @@ const WORK_OPTIONS: &[u32] = &[1, 5, 10, 15, 20, 30, 45, 60];
 const REWARD_OPTIONS: &[u32] = &[1, 5, 10, 15, 20, 30, 45, 60];
 const MULTIPLIERS: &[f64] = &[0.5, 1.0, 1.5, 2.0];
 
-const WORK_TIMER_KEY: &str = "rewire.work-timer";
-const REWARD_TIMER_KEY: &str = "rewire.reward-timer";
+const WORK_TIMER_PREFIX: &str = "rewire.work-timer:";
+const REWARD_TIMER_PREFIX: &str = "rewire.reward-timer:";
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 struct StoredTimer {
@@ -97,6 +97,15 @@ pub fn RewirePage() -> impl IntoView {
 
 #[component]
 fn RewireTracker() -> impl IntoView {
+    let auth = expect_context::<AuthState>();
+    let user_key = auth
+        .user
+        .get_untracked()
+        .map(|user| user.sub)
+        .unwrap_or_else(|| "anonymous".to_string());
+    let work_timer_key = RwSignal::new(format!("{WORK_TIMER_PREFIX}{user_key}"));
+    let reward_timer_key = RwSignal::new(format!("{REWARD_TIMER_PREFIX}{user_key}"));
+
     let state = RwSignal::new(None::<RewireState>);
     let loaded = RwSignal::new(false);
     let load_error = RwSignal::new(None::<String>);
@@ -197,6 +206,7 @@ fn RewireTracker() -> impl IntoView {
         action_error.set(None);
         work_success.set(None);
         persist_work(
+            &work_timer_key.get_untracked(),
             duration,
             multiplier_value,
             remaining,
@@ -207,7 +217,7 @@ fn RewireTracker() -> impl IntoView {
 
         start_countdown(work_remaining, work_running, work_interval, move || {
             let session = work_session_id.get_untracked();
-            persist_work(duration, multiplier_value, 0, false, 0.0, &session);
+            persist_work(&work_timer_key.get_untracked(), duration, multiplier_value, 0, false, 0.0, &session);
             work_ends_at.set(0.0);
 
             #[cfg(feature = "hydrate")]
@@ -217,6 +227,7 @@ fn RewireTracker() -> impl IntoView {
                     state,
                     work_success,
                     action_error,
+                    work_timer_key.get_untracked(),
                     work_session_id,
                     duration,
                     multiplier_value,
@@ -254,11 +265,11 @@ fn RewireTracker() -> impl IntoView {
         reward_running.set(true);
         action_error.set(None);
         reward_success.set(None);
-        persist_reward(duration, remaining, true, ends_at, &session);
+        persist_reward(&reward_timer_key.get_untracked(), duration, remaining, true, ends_at, &session);
 
         start_countdown(reward_remaining, reward_running, reward_interval, move || {
             let session = reward_session_id.get_untracked();
-            persist_reward(duration, 0, false, 0.0, &session);
+            persist_reward(&reward_timer_key.get_untracked(), duration, 0, false, 0.0, &session);
             reward_ends_at.set(0.0);
 
             #[cfg(feature = "hydrate")]
@@ -267,6 +278,7 @@ fn RewireTracker() -> impl IntoView {
                     state,
                     reward_success,
                     action_error,
+                    reward_timer_key.get_untracked(),
                     reward_session_id,
                     duration,
                 );
@@ -293,6 +305,7 @@ fn RewireTracker() -> impl IntoView {
         work_remaining.set(remaining);
         work_ends_at.set(0.0);
         persist_work(
+            &work_timer_key.get_untracked(),
             work_duration.get_untracked(),
             multiplier.get_untracked(),
             remaining,
@@ -311,7 +324,7 @@ fn RewireTracker() -> impl IntoView {
         work_remaining.set(work_duration.get_untracked() * 60);
         work_ends_at.set(0.0);
         work_session_id.set(String::new());
-        clear_timer(WORK_TIMER_KEY);
+        clear_timer(&work_timer_key.get_untracked());
         work_success.set(None);
     };
 
@@ -334,6 +347,7 @@ fn RewireTracker() -> impl IntoView {
         reward_remaining.set(remaining);
         reward_ends_at.set(0.0);
         persist_reward(
+            &reward_timer_key.get_untracked(),
             reward_duration.get_untracked(),
             remaining,
             false,
@@ -351,7 +365,7 @@ fn RewireTracker() -> impl IntoView {
         reward_remaining.set(reward_duration.get_untracked() * 60);
         reward_ends_at.set(0.0);
         reward_session_id.set(String::new());
-        clear_timer(REWARD_TIMER_KEY);
+        clear_timer(&reward_timer_key.get_untracked());
         reward_success.set(None);
     };
 
@@ -363,7 +377,7 @@ fn RewireTracker() -> impl IntoView {
         work_remaining.set(minutes * 60);
         work_ends_at.set(0.0);
         work_session_id.set(String::new());
-        clear_timer(WORK_TIMER_KEY);
+        clear_timer(&work_timer_key.get_untracked());
         work_success.set(None);
     };
 
@@ -375,7 +389,7 @@ fn RewireTracker() -> impl IntoView {
         reward_remaining.set(minutes * 60);
         reward_ends_at.set(0.0);
         reward_session_id.set(String::new());
-        clear_timer(REWARD_TIMER_KEY);
+        clear_timer(&reward_timer_key.get_untracked());
         reward_success.set(None);
     };
 
@@ -387,6 +401,7 @@ fn RewireTracker() -> impl IntoView {
         let session = work_session_id.get_untracked();
         if !session.is_empty() {
             persist_work(
+                &work_timer_key.get_untracked(),
                 work_duration.get_untracked(),
                 value,
                 work_remaining.get_untracked(),
@@ -399,7 +414,7 @@ fn RewireTracker() -> impl IntoView {
 
     #[cfg(feature = "hydrate")]
     {
-        if let Some(stored) = load_timer(WORK_TIMER_KEY) {
+        if let Some(stored) = load_timer(&work_timer_key.get_untracked()) {
             work_duration.set(stored.duration_minutes);
             multiplier.set(stored.multiplier);
             work_session_id.set(stored.session_id.clone());
@@ -417,12 +432,13 @@ fn RewireTracker() -> impl IntoView {
                 let minutes = (duration as f64 * multiplier_value).round() as u32;
                 start_countdown(work_remaining, work_running, work_interval, move || {
                     let session = work_session_id.get_untracked();
-                    persist_work(duration, multiplier_value, 0, false, 0.0, &session);
+                    persist_work(&work_timer_key.get_untracked(), duration, multiplier_value, 0, false, 0.0, &session);
                     work_ends_at.set(0.0);
                     complete_work(
                         state,
                         work_success,
                         action_error,
+                        work_timer_key.get_untracked(),
                         work_session_id,
                         duration,
                         multiplier_value,
@@ -433,6 +449,7 @@ fn RewireTracker() -> impl IntoView {
                 work_running.set(false);
                 work_ends_at.set(0.0);
                 persist_work(
+                    &work_timer_key.get_untracked(),
                     stored.duration_minutes,
                     stored.multiplier,
                     0,
@@ -445,6 +462,7 @@ fn RewireTracker() -> impl IntoView {
                     state,
                     work_success,
                     action_error,
+                    work_timer_key.get_untracked(),
                     work_session_id,
                     stored.duration_minutes,
                     stored.multiplier,
@@ -452,11 +470,11 @@ fn RewireTracker() -> impl IntoView {
                 );
             } else if left == 0 {
                 work_remaining.set(stored.duration_minutes * 60);
-                clear_timer(WORK_TIMER_KEY);
+                clear_timer(&work_timer_key.get_untracked());
             }
         }
 
-        if let Some(stored) = load_timer(REWARD_TIMER_KEY) {
+        if let Some(stored) = load_timer(&reward_timer_key.get_untracked()) {
             reward_duration.set(stored.duration_minutes);
             reward_session_id.set(stored.session_id.clone());
             let left = if stored.running {
@@ -471,12 +489,13 @@ fn RewireTracker() -> impl IntoView {
                 let duration = stored.duration_minutes;
                 start_countdown(reward_remaining, reward_running, reward_interval, move || {
                     let session = reward_session_id.get_untracked();
-                    persist_reward(duration, 0, false, 0.0, &session);
+                    persist_reward(&reward_timer_key.get_untracked(), duration, 0, false, 0.0, &session);
                     reward_ends_at.set(0.0);
                     complete_reward(
                         state,
                         reward_success,
                         action_error,
+                        reward_timer_key.get_untracked(),
                         reward_session_id,
                         duration,
                     );
@@ -485,6 +504,7 @@ fn RewireTracker() -> impl IntoView {
                 reward_running.set(false);
                 reward_ends_at.set(0.0);
                 persist_reward(
+                    &reward_timer_key.get_untracked(),
                     stored.duration_minutes,
                     0,
                     false,
@@ -495,12 +515,13 @@ fn RewireTracker() -> impl IntoView {
                     state,
                     reward_success,
                     action_error,
+                    reward_timer_key.get_untracked(),
                     reward_session_id,
                     stored.duration_minutes,
                 );
             } else if left == 0 {
                 reward_remaining.set(stored.duration_minutes * 60);
-                clear_timer(REWARD_TIMER_KEY);
+                clear_timer(&reward_timer_key.get_untracked());
             }
         }
     }
@@ -836,6 +857,7 @@ fn multiplier_label(value: f64) -> String {
 }
 
 fn persist_work(
+    key: &str,
     duration: u32,
     multiplier: f64,
     remaining: u32,
@@ -844,7 +866,7 @@ fn persist_work(
     session_id: &str,
 ) {
     save_timer(
-        WORK_TIMER_KEY,
+        key,
         &StoredTimer {
             duration_minutes: duration,
             remaining_secs: remaining,
@@ -857,6 +879,7 @@ fn persist_work(
 }
 
 fn persist_reward(
+    key: &str,
     duration: u32,
     remaining: u32,
     running: bool,
@@ -864,7 +887,7 @@ fn persist_reward(
     session_id: &str,
 ) {
     save_timer(
-        REWARD_TIMER_KEY,
+        key,
         &StoredTimer {
             duration_minutes: duration,
             remaining_secs: remaining,
@@ -881,6 +904,7 @@ fn complete_work(
     state: RwSignal<Option<RewireState>>,
     success: RwSignal<Option<String>>,
     error: RwSignal<Option<String>>,
+    timer_key: String,
     session_id_signal: RwSignal<String>,
     duration: u32,
     multiplier: f64,
@@ -903,7 +927,7 @@ fn complete_work(
                 state.set(Some(next));
                 success.set(Some(format!("Focus timer reward: +{minutes} min.")));
                 session_id_signal.set(String::new());
-                clear_timer(WORK_TIMER_KEY);
+                clear_timer(&timer_key);
             }
             Err(error_message) => error.set(Some(error_message)),
         }
@@ -915,6 +939,7 @@ fn complete_reward(
     state: RwSignal<Option<RewireState>>,
     success: RwSignal<Option<String>>,
     error: RwSignal<Option<String>>,
+    timer_key: String,
     session_id_signal: RwSignal<String>,
     minutes: u32,
 ) {
@@ -931,7 +956,7 @@ fn complete_reward(
                 state.set(Some(next));
                 success.set(Some(format!("Used {minutes} min of reward time.")));
                 session_id_signal.set(String::new());
-                clear_timer(REWARD_TIMER_KEY);
+                clear_timer(&timer_key);
             }
             Err(error_message) => error.set(Some(error_message)),
         }

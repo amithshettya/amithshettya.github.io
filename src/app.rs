@@ -101,7 +101,7 @@ fn HomePage() -> impl IntoView {
                 <p>"I currently work at Cloudflare, where I build two products: Magic WAN, which connects private networks, and Magic Transit, which blocks DDoS attacks from the internet."</p>
             </div>
             <div class="flex flex-wrap items-center gap-3 mt-8">
-                <a href="/assets/resume.pdf" download="resume.pdf" class="star-cta">
+                <a href="/resume.pdf" download="resume.pdf" class="star-cta">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
                         <polyline points="7 10 12 15 17 10"/>

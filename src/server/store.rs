@@ -104,7 +104,7 @@ impl UserStore {
         .and_then(|cursor| cursor.to_array::<ValueRow>().ok())
         .and_then(|rows| rows.into_iter().next())
         .and_then(|row| row.value.parse::<u32>().ok())
-        .unwrap_or(1500)
+        .unwrap_or(2000)
     }
 
     fn leetcode_state(sql: &SqlStorage) -> Result<Response> {

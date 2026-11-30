@@ -45,6 +45,18 @@ pub async fn fetch(
         return Ok(response.into());
     }
 
+    if req.method() == worker::Method::Get && path == "/assets/resume.pdf" {
+        let mut url = req.url()?;
+        url.set_path("/resume.pdf");
+        let headers = worker::Headers::new();
+        headers.set("location", url.as_str())?;
+        let response = worker::Response::builder()
+            .with_status(308)
+            .with_headers(headers)
+            .empty();
+        return Ok(response.into());
+    }
+
     if req.method() == worker::Method::Get && path.len() > 1 && path.ends_with('/') {
         let mut url = req.url()?;
         let trimmed = path.trim_end_matches('/').to_string();

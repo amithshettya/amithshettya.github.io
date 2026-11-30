@@ -125,6 +125,10 @@ fn dev_logout(env: &Env) -> Result<Response> {
 }
 
 async fn notes_list(req: &Request, env: &Env) -> Result<Response> {
+    if !auth::dev_mode(env) {
+        return Response::error("not found", 404);
+    }
+
     let Some(user) = current_user(env, req) else {
         return Response::error("sign in required", 401);
     };
@@ -134,6 +138,10 @@ async fn notes_list(req: &Request, env: &Env) -> Result<Response> {
 }
 
 async fn notes_create(req: &mut Request, env: &Env) -> Result<Response> {
+    if !auth::dev_mode(env) {
+        return Response::error("not found", 404);
+    }
+
     let Some(user) = current_user(env, req) else {
         return Response::error("sign in required", 401);
     };
@@ -154,6 +162,10 @@ async fn notes_create(req: &mut Request, env: &Env) -> Result<Response> {
 }
 
 async fn notes_delete(req: &Request, env: &Env, id: &str) -> Result<Response> {
+    if !auth::dev_mode(env) {
+        return Response::error("not found", 404);
+    }
+
     let Some(user) = current_user(env, req) else {
         return Response::error("sign in required", 401);
     };

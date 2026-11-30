@@ -4085,3 +4085,68 @@ html[data-tool-style="editorial"] .tool-auth-card {
     display: block;
     min-height: 13px;
 }
+
+/* ELO rating slider */
+.tool-rating-slider {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 230px;
+}
+
+.tool-rating-slider-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+}
+
+.tool-rating-slider-value {
+    font-family: var(--font-grotesk);
+    font-size: 12.5px;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--color-accent);
+}
+
+.dark .tool-rating-slider-head {
+    color: var(--color-dark-ink-soft);
+}
+
+.dark .tool-rating-slider-value {
+    color: var(--color-dark-accent);
+}
+
+.tool-rating-slider input[type="range"] {
+    width: 100%;
+    accent-color: var(--color-accent);
+    cursor: pointer;
+}
+
+.dark .tool-rating-slider input[type="range"] {
+    accent-color: var(--color-dark-accent);
+}
+
+.tool-rating-slider-range {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 8px;
+    color: var(--color-ink-soft);
+}
+
+.dark .tool-rating-slider-range {
+    color: var(--color-dark-ink-soft);
+}
+
+@media (max-width: 720px) {
+    .tool-rating-slider {
+        width: 100%;
+        min-width: 0;
+    }
+}
