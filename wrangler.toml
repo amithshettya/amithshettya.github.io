@@ -5,6 +5,18 @@ compatibility_date = "2026-11-29"
 [assets]
 directory = "./target/site"
 
+[dev]
+port = 8787
+local_protocol = "http"
+
+[[durable_objects.bindings]]
+name = "USER_STORE"
+class_name = "UserStore"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["UserStore"]
+
 [[routes]]
 pattern = "amithshetty.dev"
 custom_domain = true

@@ -8,6 +8,7 @@ use leptos_router::path;
 
 use crate::components::*;
 use crate::data;
+use crate::tools::{LeetCodePage, RewirePage};
 
 #[component]
 pub fn App() -> impl IntoView {
@@ -28,6 +29,9 @@ pub fn App() -> impl IntoView {
                     <Route path=path!("/blog") view=BlogIndexPage/>
                     <Route path=path!("/blog/:category") view=BlogCategoryPage/>
                     <Route path=path!("/blog/:category/:slug") view=BlogPostPage/>
+                    <Route path=path!("/tools/leetcode") view=LeetCodePage/>
+                    <Route path=path!("/tools/rewire") view=RewirePage/>
+                    <Route path=path!("/tools/habits") view=RewirePage/>
                 </Routes>
             </Layout>
         </Router>
@@ -48,6 +52,9 @@ pub fn shell(options: LeptosOptions) -> impl IntoView {
                 <AutoReload options=options.clone()/>
                 <HydrationScripts options=options.clone()/>
                 <MetaTags/>
+                <script>
+                    "(function(){var q=new URLSearchParams(location.search).get('tool-style');var v=q||'editorial';document.documentElement.setAttribute('data-tool-style',v);})();"
+                </script>
             </head>
             <body>
                 <App/>
@@ -67,7 +74,7 @@ fn Layout(children: Children) -> impl IntoView {
         <DarkModeToggle/>
         <div class="flex min-h-screen relative">
             <Sidebar/>
-            <main id="main-content" class="flex-1 p-8 min-w-0 max-w-[1080px]">
+            <main id="main-content" class="flex-1 p-8 min-w-0 max-w-[1080px] mx-auto">
                 {children()}
             </main>
         </div>
@@ -87,7 +94,7 @@ fn HomePage() -> impl IntoView {
         <section class="mb-16">
             <h1 class="hero-heading text-ink dark:text-dark-ink">
                 {"Hello, I'm"}{" "}
-                <span class="text-accent dark:text-dark-accent">"Amith"</span>
+                <span class="hero-name text-accent dark:text-dark-accent">"Amith"</span>
             </h1>
             <div class="prose dark:text-dark-ink mt-8">
                 <p>"I'm a software engineer trying to build a better internet."</p>

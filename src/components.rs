@@ -3,6 +3,7 @@ use leptos_router::components::A;
 use leptos_router::hooks::use_location;
 
 use crate::data;
+use crate::tools::ToolsNav;
 
 #[cfg(feature = "hydrate")]
 pub fn init_theme() {
@@ -254,6 +255,7 @@ pub fn Sidebar() -> impl IntoView {
                     "Blog"
                 </A>
                 <div class="pl-3 mt-1">{categories}</div>
+                <ToolsNav/>
             </nav>
         </aside>
     }

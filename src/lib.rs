@@ -1,9 +1,14 @@
+#![recursion_limit = "256"]
+
 pub mod app;
 pub mod components;
 pub mod data;
+pub mod tools;
 
 #[cfg(feature = "worker")]
 mod edge;
+#[cfg(feature = "worker")]
+mod server;
 
 #[cfg(feature = "hydrate")]
 #[wasm_bindgen::prelude::wasm_bindgen]

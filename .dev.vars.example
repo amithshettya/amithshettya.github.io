@@ -1,0 +1,7 @@
+# Local development only. Copy to .dev.vars or let scripts/dev.sh create it.
+DEV_AUTH_MODE=1
+AUTH_SECRET=replace-with-a-random-string
+
+# Later, when real Google sign-in is wired up:
+# GOOGLE_CLIENT_ID=
+# GOOGLE_CLIENT_SECRET=

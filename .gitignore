@@ -1,5 +1,8 @@
 .DS_Store
 target/
 .wrangler/
+.dev.vars
+.secrets/
+.screenshots/
 
 build/
