@@ -347,6 +347,17 @@ pub fn BlogListing(category: String, category_name: String) -> impl IntoView {
     };
 
     let empty = filtered.is_empty();
+    let empty_all = category == "all";
+    let empty_title = if empty_all {
+        "No posts published yet."
+    } else {
+        "No posts in this category yet."
+    };
+    let empty_copy = if empty_all {
+        "Posts will appear here as they are written. The sidebar shows the categories they will land in."
+    } else {
+        "Categories fill in as posts are published. Browse every post to see what exists today."
+    };
     let cards = filtered
         .into_iter()
         .map(|post| view! { <BlogPostCard post=post/> })
@@ -358,7 +369,16 @@ pub fn BlogListing(category: String, category_name: String) -> impl IntoView {
             <CategoryPills current_category=category/>
             <div class="space-y-6">
                 {if empty {
-                    view! { <p class="text-ink-soft dark:text-dark-ink-soft italic">"No posts found."</p> }.into_any()
+                    view! {
+                        <div class="empty-state">
+                            <p class="empty-state-title">{empty_title}</p>
+                            <p class="empty-state-copy">{empty_copy}</p>
+                            {(!empty_all).then(|| view! {
+                                <A href="/blog" attr:class="ghost-cta">"Browse all posts"</A>
+                            })}
+                        </div>
+                    }
+                    .into_any()
                 } else {
                     cards.into_any()
                 }}

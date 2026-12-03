@@ -533,7 +533,7 @@
         backdrop-filter: blur(1px);
         border: 1px solid var(--color-grid-strong);
         background-color: #fff9;
-        border-radius: 6px;
+        border-radius: var(--radius-card);
         padding: 1.5rem;
         transition: border-color .2s,box-shadow .2s,transform .2s;
         box-shadow: 0 1px #13213c0a,0 24px 48px -28px #13213c47;
@@ -591,7 +591,7 @@
         backdrop-filter: blur(1px);
         border: 1px solid var(--color-grid-strong);
         background-color: #fff9;
-        border-radius: 6px;
+        border-radius: var(--radius-card);
         transition: border-color .2s,box-shadow .2s,transform .2s;
         box-shadow: 0 1px #13213c0a,0 24px 48px -28px #13213c47;
     }
@@ -1396,7 +1396,7 @@
         border: 1px solid var(--color-grid-strong);
         color: var(--color-ink-soft);
         cursor: pointer;
-        border-radius: 6px;
+        border-radius: var(--radius-card);
         justify-content: center;
         align-items: center;
         padding: 10px;
@@ -2338,7 +2338,7 @@ html {
     align-items: center;
     justify-content: center;
     gap: 6px;
-    border-radius: 6px;
+    border-radius: var(--radius-card);
     border: 1px solid transparent;
     font-family: var(--font-grotesk);
     font-size: 13px;
@@ -2838,7 +2838,8 @@ html {
     color: #fde68a;
 }
 
-.tool-empty {
+.tool-empty,
+.empty-state {
     border: 1px dashed var(--color-grid-strong);
     border-radius: 6px;
     padding: 44px 24px;
@@ -2849,12 +2850,14 @@ html {
     line-height: 1.6;
 }
 
-.dark .tool-empty {
+.dark .tool-empty,
+.dark .empty-state {
     border-color: var(--color-dark-grid-strong);
     color: var(--color-dark-ink-soft);
 }
 
-.tool-empty-title {
+.tool-empty-title,
+.empty-state-title {
     font-family: var(--font-serif);
     font-size: 34px;
     font-weight: 500;
@@ -2863,8 +2866,24 @@ html {
     margin: 0 0 8px;
 }
 
-.dark .tool-empty-title {
+.dark .tool-empty-title,
+.dark .empty-state-title {
     color: var(--color-dark-ink);
+}
+
+.empty-state {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+}
+
+.empty-state-copy {
+    max-width: 34em;
+    margin: 0;
+}
+
+.empty-state .ghost-cta {
+    margin-top: 6px;
 }
 
 .tool-auth-wrap {
@@ -4148,5 +4167,210 @@ html[data-tool-style="editorial"] .tool-auth-card {
     .tool-rating-slider {
         width: 100%;
         min-width: 0;
+    }
+}
+
+/* ==========================================================================
+   Physical interaction principles
+
+   Surface continuity, an engineered press curve, matte materials and motion
+   anchored to its origin. Values are documented in design.principles.md.
+   ========================================================================== */
+
+:root {
+    --radius-card: 6px;
+    --ease-press: cubic-bezier(.2, 0, 0, 1);
+    --ease-release: cubic-bezier(.4, 0, .2, 1);
+    --press-shift: 1px;
+    --press-duration: 70ms;
+    --release-duration: 180ms;
+}
+
+/* G2 corner continuity. Border-radius alone draws G1 circular arcs, which
+   leaves a curvature jump where the arc meets the straight edge. Squircle
+   interpolation eases curvature in and out on the larger paper surfaces.
+   Unsupported engines keep the existing border-radius shape. */
+@supports (corner-shape: squircle) {
+    .card,
+    .card-featured,
+    .mobile-menu-btn,
+    .tool-btn,
+    .tool-stat,
+    .tool-tool-card,
+    .tool-auth-card,
+    .tool-wallet-card,
+    .tool-question {
+        corner-shape: squircle;
+    }
+}
+
+/* Press curve. Press is fast and sharp, release is slower and softer. The
+   displacement and shadow drop provide the tactile contrast that a hover
+   color change cannot. */
+.tool-btn,
+.pill,
+.star-cta,
+.ghost-cta,
+.mobile-menu-btn,
+.dark-mode-toggle {
+    touch-action: manipulation;
+    transition-property: color, background-color, border-color, box-shadow, transform;
+    transition-duration: var(--release-duration);
+    transition-timing-function: var(--ease-release);
+}
+
+.tool-btn:active,
+.pill:active,
+.star-cta:active,
+.ghost-cta:active,
+.mobile-menu-btn:active,
+.dark-mode-toggle:active {
+    transform: translateY(var(--press-shift)) scale(.985);
+    transition-duration: var(--press-duration);
+    transition-timing-function: var(--ease-press);
+}
+
+.tool-btn-primary:active {
+    background: #16368b;
+    border-color: #16368b;
+}
+
+.dark .tool-btn-primary:active {
+    background: #a7c8ff;
+    border-color: #a7c8ff;
+}
+
+/* Cards are large targets. A press settles the hover lift and tightens the
+   shadow instead of scaling the whole surface. */
+.card,
+.card-featured,
+.tool-page .card,
+.tool-page .tool-question {
+    transition-property: border-color, background-color, box-shadow, transform;
+    transition-duration: var(--release-duration);
+    transition-timing-function: var(--ease-release);
+}
+
+.card:active,
+.card-featured:active,
+.tool-page .card:active,
+.tool-page .tool-question:active {
+    transform: translateY(0);
+    box-shadow: 0 1px #13213c0a, 0 6px 16px -12px #13213c3d;
+    transition-duration: var(--press-duration);
+    transition-timing-function: var(--ease-press);
+}
+
+.dark .card:active,
+.dark .card-featured:active,
+.dark .tool-page .card:active,
+.dark .tool-page .tool-question:active {
+    box-shadow: 0 1px #0000001a, 0 6px 16px -12px #00000080;
+}
+
+/* Motion anchored to the control and the device edge. The drawer enters from
+   the left edge, and fixed controls clear the safe-area insets. */
+.sidebar-nav {
+    transform-origin: left center;
+}
+
+.mobile-menu-btn {
+    top: calc(12px + env(safe-area-inset-top, 0px));
+    left: calc(12px + env(safe-area-inset-left, 0px));
+}
+
+.dark-mode-toggle {
+    top: calc(12px + env(safe-area-inset-top, 0px));
+    right: calc(12px + env(safe-area-inset-right, 0px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tool-btn:active,
+    .pill:active,
+    .star-cta:active,
+    .ghost-cta:active,
+    .mobile-menu-btn:active,
+    .dark-mode-toggle:active,
+    .card:active,
+    .card-featured:active,
+    .tool-page .card:active,
+    .tool-page .tool-question:active {
+        transform: none;
+        transition-duration: 0ms;
+    }
+}
+
+/* ==========================================================================
+   Invisible details
+
+   Typography, numbers and state behavior that should not be noticed
+   individually but make the interface feel consistent. Values are documented
+   in notion.md.
+   ========================================================================== */
+
+/* Keep the page width fixed when a scrollbar appears or the drawer locks the
+   background. */
+html {
+    scrollbar-gutter: stable;
+}
+
+/* Headings balance their line breaks. Body copy avoids orphans. */
+h1,
+h2,
+h3,
+.hero-heading,
+.page-heading,
+.section-heading,
+.card h3,
+.tool-empty-title,
+.empty-state-title {
+    text-wrap: balance;
+}
+
+p,
+.prose p,
+.card p,
+.tool-empty p,
+.empty-state p {
+    text-wrap: pretty;
+}
+
+/* Anchored headings clear the top edge when linked directly. */
+.prose h2,
+.prose h3 {
+    scroll-margin-block-start: 24px;
+}
+
+/* Counters, dates, ratings and timers use fixed-width digits so values do not
+   shift as they change. */
+.pill-count,
+.reading-time,
+.tool-stat-value,
+.tool-balance-value,
+.tool-chart-count,
+.tool-chart-label,
+.tool-date-value,
+.tool-q-number,
+.tool-reward-amount,
+.tool-wallet-value,
+.tool-timer-display {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Links in prose keep their underline close to the text. */
+.prose a {
+    text-underline-offset: 2px;
+    text-decoration-thickness: 1px;
+}
+
+/* The drawer owns its scroll region and does not chain to the page. */
+.sidebar-nav {
+    overscroll-behavior: contain;
+}
+
+/* High-contrast and forced-colors modes keep a visible focus ring. */
+@media (forced-colors: active) {
+    :focus-visible {
+        outline: 2px solid CanvasText;
     }
 }
